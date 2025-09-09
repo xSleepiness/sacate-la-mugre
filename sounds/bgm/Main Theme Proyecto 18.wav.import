@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://62om6q1p86u2"
+path="res://.godot/imported/Main Theme Proyecto 18.wav-e28dcf246596b4ca6d56ccbe5f3560bd.sample"
+
+[deps]
+
+source_file="res://sounds/bgm/Main Theme Proyecto 18.wav"
+dest_files=["res://.godot/imported/Main Theme Proyecto 18.wav-e28dcf246596b4ca6d56ccbe5f3560bd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

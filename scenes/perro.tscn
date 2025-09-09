@@ -1,0 +1,166 @@
+[gd_scene load_steps=21 format=3 uid="uid://brrje0v8m5bv2"]
+
+[ext_resource type="Texture2D" uid="uid://mmkua6jcbthw" path="res://sprites/character/Perrito_Empanada_Spritesheet.png" id="1_6wdif"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wdif"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(0, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uiwi"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(70, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da2m8"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(140, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfsov"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(210, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxf8d"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(280, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1eht"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(350, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfh84"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(420, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46wfn"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(490, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86yjq"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qepxv"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(0, 140, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_im7jx"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(70, 140, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6wdb"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(0, 210, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7p3i"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(70, 210, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8a64p"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4ejn"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(70, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjid0"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(140, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd6bv"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(210, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kltem"]
+atlas = ExtResource("1_6wdif")
+region = Rect2(280, 70, 70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0uiwi"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wdif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uiwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_da2m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfsov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxf8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1eht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfh84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46wfn")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86yjq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qepxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_im7jx")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6wdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7p3i")
+}],
+"loop": true,
+"name": &"land",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8a64p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4ejn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjid0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd6bv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kltem")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[node name="Perro" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_0uiwi")
+animation = &"die"

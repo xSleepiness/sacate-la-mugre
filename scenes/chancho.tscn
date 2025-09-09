@@ -1,0 +1,166 @@
+[gd_scene load_steps=21 format=3 uid="uid://doppglnqx6j83"]
+
+[ext_resource type="Texture2D" uid="uid://bmxbwctfnwx5t" path="res://sprites/character/Chanchocochino_Spritesheet.png" id="1_w2qwr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2qwr"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(0, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57jab"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(70, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyq8g"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(140, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoik4"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(210, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41r7f"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(280, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6mpc"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(350, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csvyy"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(420, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0gpc"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(490, 280, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vfou"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5la0"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(0, 140, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sod0"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(70, 140, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbl3u"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(0, 210, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq84j"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(70, 210, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj6gf"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlxh5"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(70, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3t4x8"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(140, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hulrv"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(210, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktuss"]
+atlas = ExtResource("1_w2qwr")
+region = Rect2(280, 70, 70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57jab"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2qwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57jab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyq8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoik4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41r7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6mpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csvyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0gpc")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vfou")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5la0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sod0")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbl3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq84j")
+}],
+"loop": true,
+"name": &"land",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fj6gf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlxh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3t4x8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hulrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktuss")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[node name="Chancho" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_57jab")
+animation = &"die"

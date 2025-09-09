@@ -1,0 +1,137 @@
+[gd_scene load_steps=16 format=3 uid="uid://cpiu0dol5y5e8"]
+
+[ext_resource type="PackedScene" uid="uid://ch6s6ujclib7t" path="res://scenes/parallax.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://css54641o433u" path="res://scripts/main.gd" id="1_tipki"]
+[ext_resource type="PackedScene" uid="uid://4ofnfhgibmoa" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="FontFile" uid="uid://b21s70ti07e7k" path="res://fonts/VCR_OSD_MONO_1.001.ttf" id="2_85g3d"]
+[ext_resource type="PackedScene" uid="uid://ghholgj6st73" path="res://scenes/obstacle.tscn" id="2_choun"]
+[ext_resource type="PackedScene" uid="uid://brrje0v8m5bv2" path="res://scenes/perro.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://hxprtiltdpad" path="res://scenes/rana.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://doppglnqx6j83" path="res://scenes/chancho.tscn" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://c72d8cgvmpena" path="res://scenes/gallina.tscn" id="6_tipki"]
+[ext_resource type="AudioStream" uid="uid://bcr5txvfv6vkb" path="res://sounds/se/SFX-START.wav" id="10_choun"]
+[ext_resource type="AudioStream" uid="uid://bd1axbkbxkevp" path="res://sounds/bgm/Gameplay Theme.wav" id="11_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://nbifx8wx6ck7" path="res://sounds/bgm/AMB-CROWD.wav" id="12_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://buiytcwbtdp2g" path="res://sprites/menu/btn_retry.png" id="13_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://c4ko67j1jhrqk" path="res://sprites/menu/btn_inicio.png" id="14_jkv2x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1108, 7)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_tipki")
+obstacle_scene = ExtResource("2_choun")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1.0
+offset_top = 87.0
+offset_right = 640.0
+offset_bottom = 110.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_85g3d")
+theme_override_font_sizes/font_size = 31
+text = "3.."
+horizontal_alignment = 1
+
+[node name="Parallax" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(49, 162)
+
+[node name="Player1" parent="." instance=ExtResource("2_0wfyh")]
+z_index = 1
+position = Vector2(83, 107)
+sprite_scene = ExtResource("3_sugp2")
+
+[node name="FloorPlayer1" type="StaticBody2D" parent="."]
+position = Vector2(555, 222)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlayer1"]
+position = Vector2(0, -76.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Player2" parent="." instance=ExtResource("2_0wfyh")]
+z_index = 2
+position = Vector2(83, 172)
+collision_layer = 2
+collision_mask = 2
+player_id = 2
+sprite_scene = ExtResource("4_tefeu")
+
+[node name="FloorPlayer2" type="StaticBody2D" parent="."]
+position = Vector2(555, 287)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlayer2"]
+position = Vector2(0, -76.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Player3" parent="." instance=ExtResource("2_0wfyh")]
+z_index = 3
+position = Vector2(83, 238)
+collision_layer = 4
+collision_mask = 4
+player_id = 3
+sprite_scene = ExtResource("5_o6xl0")
+
+[node name="FloorPlayer3" type="StaticBody2D" parent="."]
+position = Vector2(555, 353)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlayer3"]
+position = Vector2(0, -76.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Player4" parent="." instance=ExtResource("2_0wfyh")]
+z_index = 4
+position = Vector2(83, 304)
+collision_layer = 8
+collision_mask = 8
+player_id = 4
+sprite_scene = ExtResource("6_tipki")
+
+[node name="FloorPlayer4" type="StaticBody2D" parent="."]
+position = Vector2(555, 419)
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlayer4"]
+position = Vector2(0, -76.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="CountdownTimer" type="Timer" parent="."]
+
+[node name="Spawners" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="Spawners"]
+position = Vector2(667, 127)
+
+[node name="Spawn2" type="Marker2D" parent="Spawners"]
+position = Vector2(667, 192)
+
+[node name="Spawn3" type="Marker2D" parent="Spawners"]
+position = Vector2(667, 259)
+
+[node name="Spawn4" type="Marker2D" parent="Spawners"]
+position = Vector2(667, 325)
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_choun")
+volume_db = 19.0
+
+[node name="MUSIC" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_ya4ey")
+
+[node name="CROWD" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_eb6dy")
+volume_db = 5.0
+
+[node name="MenuFinish" type="Node2D" parent="."]
+
+[node name="BtnRetry" type="Sprite2D" parent="MenuFinish"]
+position = Vector2(241, 188)
+texture = ExtResource("13_a8y0u")
+
+[node name="BtnMenu" type="Sprite2D" parent="MenuFinish"]
+position = Vector2(383, 188)
+texture = ExtResource("14_jkv2x")
