@@ -9,7 +9,15 @@ const JUMP_CUT_MULTIPLIER = 0.5
 @onready var sfx : AudioStreamPlayer = $SFX
 @export var player_id : int = 1
 @export var sprite_scene : PackedScene
+@export var is_cpu : bool = false
+# Chance that the CPU fails to react to an obstacle, so matches can end
+@export var cpu_miss_chance : float = 0.08
+# Seconds before contact at which the CPU jumps (full jump clears the block in ~0.13s)
+@export var cpu_jump_lead_time : float = 0.25
 var sprite_instance : AnimatedSprite2D
+var cpu_target_obstacle : Node2D = null
+var cpu_will_miss : bool = false
+var cpu_reaction_offset : float = 0.0
 
 var is_started : bool = false
 var is_alive : bool = true
@@ -47,16 +55,24 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	var jump_action = "p" + str(player_id) + "_jump"
-	
-	if Input.is_action_just_pressed(jump_action) and is_on_floor():
+	var jump_pressed : bool
+	var jump_released : bool
+	if is_cpu:
+		jump_pressed = _cpu_wants_jump()
+		jump_released = false  # CPU always does full jumps
+	else:
+		var jump_action = "p" + str(player_id) + "_jump"
+		jump_pressed = Input.is_action_just_pressed(jump_action)
+		jump_released = Input.is_action_just_released(jump_action)
+
+	if jump_pressed and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		is_jumping = true
 		can_variable_jump = true
 		sprite_instance.play("jump")
 		play_sfx("jump")
 
-	if can_variable_jump and Input.is_action_just_released(jump_action):
+	if can_variable_jump and jump_released:
 		if velocity.y < MIN_JUMP_VELOCITY:
 			velocity.y *= JUMP_CUT_MULTIPLIER
 		can_variable_jump = false
@@ -83,6 +99,41 @@ func handle_animations() -> void:
 	elif velocity.y < 0 and is_jumping:
 		if sprite_instance.animation != "jump":
 			sprite_instance.play("jump")
+
+func _cpu_wants_jump() -> bool:
+	if not is_on_floor():
+		return false
+	var obstacle := _cpu_find_nearest_obstacle()
+	if obstacle == null:
+		return false
+	# New obstacle in the lane: decide once whether to miss it and vary the timing
+	if obstacle != cpu_target_obstacle:
+		cpu_target_obstacle = obstacle
+		cpu_will_miss = randf() < cpu_miss_chance
+		# Only ever jump EARLIER than the lead time, never later
+		cpu_reaction_offset = randf_range(0.0, 0.1)
+	if cpu_will_miss:
+		return false
+	var obstacle_speed : float = obstacle.speed if "speed" in obstacle else 200.0
+	# Gap between the player's front edge (+12 from origin) and the
+	# obstacle's near edge (-16 from origin), not center-to-center
+	var gap : float = obstacle.global_position.x - global_position.x - 28.0
+	var time_to_contact : float = gap / obstacle_speed
+	return time_to_contact <= cpu_jump_lead_time + cpu_reaction_offset
+
+func _cpu_find_nearest_obstacle() -> Node2D:
+	var nearest : Node2D = null
+	for obstacle in get_tree().get_nodes_in_group("obstacle"):
+		if not obstacle is CollisionObject2D:
+			continue
+		# Only obstacles in this player's lane share a collision layer bit
+		if (obstacle.collision_layer & collision_layer) == 0:
+			continue
+		if obstacle.global_position.x <= global_position.x:
+			continue
+		if nearest == null or obstacle.global_position.x < nearest.global_position.x:
+			nearest = obstacle
+	return nearest
 
 func start_running() -> void:
 	sprite_instance.play("running")

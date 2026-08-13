@@ -55,6 +55,7 @@ collision_layer = 2
 collision_mask = 2
 player_id = 2
 sprite_scene = ExtResource("4_tefeu")
+is_cpu = true
 
 [node name="FloorPlayer2" type="StaticBody2D" parent="."]
 position = Vector2(555, 287)
@@ -72,6 +73,7 @@ collision_layer = 4
 collision_mask = 4
 player_id = 3
 sprite_scene = ExtResource("5_o6xl0")
+is_cpu = true
 
 [node name="FloorPlayer3" type="StaticBody2D" parent="."]
 position = Vector2(555, 353)
@@ -89,6 +91,7 @@ collision_layer = 8
 collision_mask = 8
 player_id = 4
 sprite_scene = ExtResource("6_tipki")
+is_cpu = true
 
 [node name="FloorPlayer4" type="StaticBody2D" parent="."]
 position = Vector2(555, 419)
