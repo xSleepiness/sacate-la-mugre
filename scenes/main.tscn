@@ -129,6 +129,18 @@ stream = ExtResource("11_ya4ey")
 stream = ExtResource("12_eb6dy")
 volume_db = 5.0
 
+[node name="HintLabel" type="Label" parent="."]
+z_index = 10
+offset_left = 0.0
+offset_top = 330.0
+offset_right = 640.0
+offset_bottom = 356.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_85g3d")
+theme_override_font_sizes/font_size = 16
+text = "Saltar = Espacio"
+horizontal_alignment = 1
+
 [node name="MenuFinish" type="Node2D" parent="."]
 
 [node name="BtnRetry" type="Sprite2D" parent="MenuFinish"]

@@ -19,6 +19,7 @@ var max_speed_multiplier : float = 3.0  # Cap at 3x speed
 @onready var players : Array = [ $Player1, $Player2, $Player3, $Player4 ]
 @onready var spawners : Array = [ $Spawners/Spawn1, $Spawners/Spawn2, $Spawners/Spawn3, $Spawners/Spawn4 ]
 @onready var label : Label = $Label
+@onready var hint_label : Label = $HintLabel
 @onready var countdown_timer : Timer = $CountdownTimer
 @export var obstacle_scene : PackedScene
 
@@ -50,6 +51,18 @@ func _input(event: InputEvent) -> void:
 			_navigate_menu_button(1)
 		elif event.is_action_pressed("ui_accept"):
 			_select_menu_button()
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_handle_menu_tap(event.position)
+
+func _handle_menu_tap(screen_pos: Vector2) -> void:
+	# Convert screen coordinates to world coordinates (touch arrives as emulated mouse)
+	var world_pos : Vector2 = get_viewport().get_canvas_transform().affine_inverse() * screen_pos
+	for i in range(buttons.size()):
+		if buttons[i] != null and buttons[i].get_rect().has_point(buttons[i].to_local(world_pos)):
+			current_button_index = i
+			_update_menu_button_visuals()
+			_select_menu_button()
+			return
 
 func _update_game_speed(delta: float) -> void:
 	# Increase game time
@@ -82,6 +95,8 @@ func _ready() -> void:
 	countdown_timer.one_shot = false
 	countdown_timer.timeout.connect(_on_CountdownTimer_timeout)
 	menu.visible = false
+	if DisplayServer.is_touchscreen_available():
+		hint_label.text = "Saltar = Tocar la pantalla"
 
 	
 	# Create spawn timers for each spawner
@@ -103,6 +118,7 @@ func _on_CountdownTimer_timeout() -> void:
 	else:
 		countdown_timer.stop()
 		label.visible = false  # Hide the label after "Go"
+		hint_label.visible = false
 		_start_game()
 
 func _start_game() -> void:

@@ -107,6 +107,18 @@ func _input(event: InputEvent) -> void:
 		_navigate_button(1)
 	elif event.is_action_pressed("ui_accept"):
 		_select_current_button()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_handle_tap(event.position)
+
+func _handle_tap(screen_pos: Vector2) -> void:
+	# Convert screen coordinates to world coordinates (touch arrives as emulated mouse)
+	var world_pos : Vector2 = get_viewport().get_canvas_transform().affine_inverse() * screen_pos
+	for i in range(buttons.size()):
+		if buttons[i].get_rect().has_point(buttons[i].to_local(world_pos)):
+			current_button_index = i
+			_update_button_visuals()
+			_select_current_button()
+			return
 
 func _setup_buttons() -> void:
 	# Set initial button states

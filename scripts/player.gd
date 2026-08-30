@@ -19,6 +19,10 @@ var cpu_target_obstacle : Node2D = null
 var cpu_will_miss : bool = false
 var cpu_reaction_offset : float = 0.0
 
+# Touch/click jump input, queued until the next physics frame
+var tap_jump_pressed : bool = false
+var tap_jump_released : bool = false
+
 var is_started : bool = false
 var is_alive : bool = true
 var is_jumping : bool = false
@@ -43,6 +47,16 @@ func _ready() -> void:
 	add_child(sprite_instance)
 	sprite_instance.play("idle")
 
+func _unhandled_input(event: InputEvent) -> void:
+	# Touches arrive as emulated mouse events, so this covers mobile and mouse
+	if is_cpu or not is_started or is_dead or Global.game_over:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			tap_jump_pressed = true
+		else:
+			tap_jump_released = true
+
 func _physics_process(delta: float) -> void:
 	if not is_started:
 		return
@@ -62,8 +76,10 @@ func _physics_process(delta: float) -> void:
 		jump_released = false  # CPU always does full jumps
 	else:
 		var jump_action = "p" + str(player_id) + "_jump"
-		jump_pressed = Input.is_action_just_pressed(jump_action)
-		jump_released = Input.is_action_just_released(jump_action)
+		jump_pressed = Input.is_action_just_pressed(jump_action) or tap_jump_pressed
+		jump_released = Input.is_action_just_released(jump_action) or tap_jump_released
+		tap_jump_pressed = false
+		tap_jump_released = false
 
 	if jump_pressed and is_on_floor():
 		velocity.y = JUMP_VELOCITY
